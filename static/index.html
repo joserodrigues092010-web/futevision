@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FuteVision — Futebol ao vivo, notícias e dados com fontes</title>
+  <meta name="description" content="Acompanha jogos ao vivo, notícias recentes e análises de futebol com fontes verificáveis.">
+  <link rel="icon" href="logo.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#13a35a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><img src="logo.svg" alt="" width="36" height="36"><span>Fute<b>Vision</b></span></a>
+    <div class="header-actions">
+      <span class="live-indicator"><i></i> Atualização automática</span>
+      <button class="ghost-button" id="plans-button">Planos</button>
+      <button class="primary-button compact" id="account-button">Entrar</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="content-column">
+      <section id="intro" class="intro">
+        <div class="eyebrow">Futebol em tempo real · fontes identificadas</div>
+        <h1>O que está a acontecer no futebol, agora.</h1>
+        <p>Consulta jogos em curso, notícias recentes e estatísticas. O FuteVision separa dados confirmados de informação indisponível.</p>
+        <div class="chips">
+          <button data-q="Que jogos de futebol estão a decorrer agora? Resume resultado, minuto e destaques.">Ao vivo agora</button>
+          <button data-q="Quais são as notícias de última hora sobre futebol hoje?">Últimas notícias</button>
+          <button data-q="Que jogos hoje apresentam tendências para over 2.5 com dados atuais e verificáveis?">Over 2.5</button>
+          <button data-q="Compara as odds disponíveis para os jogos em curso e identifica apenas a melhor cotação observada.">Comparar odds</button>
+          <button data-q="Que jogos da Liga Portugal estão agendados para hoje ou decorrem agora?">Liga Portugal</button>
+        </div>
+      </section>
+
+      <section id="chat" class="chat" aria-live="polite"></section>
+    </section>
+
+    <aside class="side-panel" aria-label="Atualizações de futebol">
+      <div class="side-heading">
+        <div>
+          <span class="eyebrow">Centro ao vivo</span>
+          <h2>Agora no futebol</h2>
+        </div>
+        <button id="notify-button" class="icon-button" title="Ativar alertas no telemóvel" aria-label="Ativar alertas no telemóvel">♢</button>
+      </div>
+      <div class="feed-tabs" role="tablist">
+        <button class="active" id="fixtures-tab" role="tab" aria-selected="true">Jogos</button>
+        <button id="news-tab" role="tab" aria-selected="false">Notícias</button>
+      </div>
+      <div id="fixtures-panel" class="feed-panel"></div>
+      <div id="news-panel" class="feed-panel" hidden></div>
+      <p class="feed-updated" id="feed-updated">A atualizar…</p>
+    </aside>
+  </main>
+
+  <footer class="composer">
+    <div class="quota" id="quota-line"></div>
+    <form id="form">
+      <label class="sr-only" for="input">Pergunta de futebol</label>
+      <input id="input" maxlength="8000" placeholder="Ex.: Que jogos estão em curso na Liga Portugal?" autocomplete="off" required>
+      <button type="submit" id="send">Analisar</button>
+    </form>
+    <small>Informação, não garantia de resultado. +18 · Aposta com responsabilidade.</small>
+  </footer>
+
+  <dialog id="auth-dialog" class="modal">
+    <button class="modal-close" data-close="auth-dialog" aria-label="Fechar">×</button>
+    <div class="modal-brand"><img src="logo.svg" alt="" width="42" height="42"><span>Entra no FuteVision</span></div>
+    <p class="modal-lead">Guarda as tuas conversas, usa os limites do teu plano e ativa memória quando quiseres.</p>
+    <div class="auth-tabs">
+      <button class="active" data-auth-mode="login">Entrar</button>
+      <button data-auth-mode="register">Criar conta</button>
+    </div>
+    <form id="auth-form">
+      <label class="name-field" hidden>Nome<input name="name" maxlength="80" autocomplete="name"></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      <label>Palavra-passe<input type="password" name="password" minlength="8" autocomplete="current-password" required></label>
+      <p class="form-error" id="auth-error"></p>
+      <button type="submit" class="primary-button full" id="auth-submit">Entrar</button>
+    </form>
+    <div class="divider"><span>ou</span></div>
+    <a href="/auth/google" class="google-button" id="google-login"><span>G</span> Continuar com Google</a>
+  </dialog>
+
+  <dialog id="account-dialog" class="modal">
+    <button class="modal-close" data-close="account-dialog" aria-label="Fechar">×</button>
+    <span class="eyebrow">A tua conta</span>
+    <h2 id="account-name">Conta FuteVision</h2>
+    <p id="account-email" class="muted"></p>
+    <div class="account-plan">
+      <div><strong id="plan-name">Gratuito</strong><small id="plan-detail">5 análises por dia</small></div>
+      <span id="plan-badge" class="badge">Free</span>
+    </div>
+    <label class="memory-toggle">
+      <span><strong>Memória RAG</strong><small>Lembra apenas contexto relevante e reduz repetição.</small></span>
+      <input type="checkbox" id="memory-enabled">
+    </label>
+    <p class="form-error" id="account-error"></p>
+    <button class="primary-button full" id="upgrade-button">Atualizar para Pro</button>
+    <button class="ghost-button full" id="clear-memory">Apagar memória</button>
+    <button class="text-button full" id="logout-button">Terminar sessão</button>
+  </dialog>
+
+  <dialog id="plans-dialog" class="modal wide-modal">
+    <button class="modal-close" data-close="plans-dialog" aria-label="Fechar">×</button>
+    <span class="eyebrow">Planos</span>
+    <h2>Escolhe como queres acompanhar o futebol</h2>
+    <div class="plans-grid">
+      <article class="plan-card">
+        <span class="badge">Free</span>
+        <h3>Gratuito</h3>
+        <strong class="price">0 €</strong>
+        <ul>
+          <li>Jogos ao vivo e notícias</li>
+          <li>5 análises por dia</li>
+          <li>Fontes pesquisadas</li>
+        </ul>
+        <button class="ghost-button full" data-select-free>Plano atual</button>
+      </article>
+      <article class="plan-card featured">
+        <span class="badge">Pro</span>
+        <h3>FuteVision Pro</h3>
+        <strong class="price">Assinatura mensal</strong>
+        <ul>
+          <li>Análises sem limite diário</li>
+          <li>Memória RAG opcional</li>
+          <li>Comparação de odds disponíveis</li>
+          <li>Gestão pelo portal Stripe</li>
+        </ul>
+        <button class="primary-button full" data-upgrade>Escolher Pro</button>
+      </article>
+    </div>
+    <small class="legal-note">Subscrição renovável. Podes cancelar no portal de faturação. O Pro não garante resultados de apostas.</small>
+  </dialog>
+
+  <dialog id="odds-dialog" class="modal wide-modal">
+    <button class="modal-close" data-close="odds-dialog" aria-label="Fechar">×</button>
+    <span class="eyebrow">Comparação informativa</span>
+    <h2 id="odds-title">Odds disponíveis</h2>
+    <div id="odds-content"></div>
+    <p class="legal-note">As odds mudam rapidamente e podem estar atrasadas. Confirma o evento, as regras e a licença SRIJ diretamente no operador. +18.</p>
+  </dialog>
+
+  <dialog id="analysis-dialog" class="modal wide-modal">
+    <button class="modal-close" data-close="analysis-dialog" aria-label="Fechar">×</button>
+    <span class="eyebrow">Análise informativa com IA</span>
+    <h2 id="analysis-title">Análise do jogo</h2>
+    <div id="analysis-probabilities"></div>
+    <div id="analysis-content" class="analysis-content"></div>
+    <p class="legal-note" id="analysis-disclaimer">Odds não são garantias. A decisão e o risco pertencem ao utilizador. +18.</p>
+  </dialog>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>

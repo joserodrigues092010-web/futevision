@@ -1,0 +1,8 @@
+.env
+.env.local
+.flask_secret
+.vapid_private.pem
+futevision.db
+.tools/
+.venv/
+__pycache__/

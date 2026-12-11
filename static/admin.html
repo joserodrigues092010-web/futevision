@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FuteVision — Administração</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body class="admin-body">
+  <header class="top">
+    <a class="brand" href="/admin"><img src="logo.svg" alt="" width="36" height="36"><span>Fute<b>Vision</b> Admin</span></a>
+    <a class="ghost-button" href="/">Site público</a>
+  </header>
+
+  <main class="admin-shell">
+    <section id="admin-login" class="admin-login-card">
+      <span class="eyebrow">Área privada</span>
+      <h1>Acesso administrativo</h1>
+      <p class="muted">Acesso ilimitado à análise IA, protegido por senha.</p>
+      <form id="admin-form">
+        <label for="admin-password">Senha administrativa</label>
+        <input type="password" id="admin-password" autocomplete="current-password" required>
+        <p class="form-error" id="admin-error"></p>
+        <button type="submit" class="primary-button full">Entrar</button>
+      </form>
+    </section>
+
+    <section id="admin-console" hidden>
+      <div class="admin-title">
+        <div>
+          <span class="eyebrow">Sessão administrativa</span>
+          <h1>FuteVision Console</h1>
+        </div>
+        <span class="badge">IA ilimitada</span>
+      </div>
+      <div class="admin-grid">
+        <section class="admin-chat-card">
+          <div class="admin-live-heading">
+            <div>
+              <span class="eyebrow">Jogos em curso</span>
+              <h2>Operações ao vivo</h2>
+            </div>
+            <button id="admin-refresh-live" class="ghost-button">Atualizar</button>
+          </div>
+          <div id="admin-live-games" class="admin-live-games"></div>
+          <div class="admin-section-divider"></div>
+          <div class="admin-chat" id="admin-chat" aria-live="polite"></div>
+          <form id="admin-chat-form" class="admin-composer">
+            <input id="admin-input" placeholder="Pedir análise administrativa…" required maxlength="8000">
+            <button class="primary-button" type="submit">Analisar</button>
+          </form>
+        </section>
+        <aside class="admin-help">
+          <h2>Operações</h2>
+          <ul>
+            <li>Sem limite diário de IA.</li>
+            <li>Não exige Google OAuth.</li>
+            <li>Usa os mesmos dados e fontes do site.</li>
+            <li>A sessão termina ao fazer logout.</li>
+          </ul>
+          <button id="admin-logout" class="ghost-button full">Terminar sessão</button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="admin-tool-dialog" class="modal wide-modal">
+    <button class="modal-close" id="admin-tool-close" aria-label="Fechar">×</button>
+    <span class="eyebrow" id="admin-tool-label">Ferramenta</span>
+    <h2 id="admin-tool-title">Jogo</h2>
+    <div id="admin-tool-content"></div>
+    <p class="legal-note">Informação e odds apenas. Não constituem garantia nem ordem para apostar. +18.</p>
+  </dialog>
+  <script src="admin.js?v=5"></script>
+</body>
+</html>

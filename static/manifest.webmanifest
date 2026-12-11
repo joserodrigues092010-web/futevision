@@ -1,0 +1,17 @@
+{
+  "name": "FuteVision",
+  "short_name": "FuteVision",
+  "description": "Futebol ao vivo, notícias e dados com fontes.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7faf8",
+  "theme_color": "#13a35a",
+  "icons": [
+    {
+      "src": "logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
